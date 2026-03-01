@@ -1,9 +1,116 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+button{
+   cursor: pointer;
+     border-radius: 100%;
+  width: 160px;
+  height: 80px;
+  font-weight: 1000;
+ 
+  
 }
+
+
+.parar{
+
+  
+  border-radius: 100%;
+  width: 80px;
+  height: 80px;
+}
+
+.social-links {
+  position:absolute;
+  top: 26px;
+  display: flex;
+  gap: 50px;
+  z-index: 50;
+}
+
+
+.social-links a {
+  font-size: 60px;   /* MAIOR */
+  color: rgb(0, 0, 0);      
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.social-links a:hover {
+  transform: scale(1.2);
+  color: #ffffff;
+}
+
+.freq-input {
+  font-size: 1.5rem;        /* grande como o timer */
+  font-family: monospace;  /* estilo digital */
+  padding: 6px 10px;
+  border-radius: 16px;
+  text-align: center;
+  border: 2px solid white;
+  outline: none;
+  width: 150px;
+  background: transparent;
+  color: inherit;
+}
+
+
+/* tema roxo */
+body.theme-purple .freq-input {
+  background-color: #2e1065;
+  color: white;
+  border-color: #c084fc;
+}
+
+/* tema laranja */
+body.theme-orange .freq-input {
+  background-color: #db630d;
+  color: black;
+  border-color: #db630d;
+}
+
+/* efeito ao focar */
+.freq-input:focus {
+  box-shadow: 0 0 10px rgba(255,255,255,0.6);
+  transform: scale(1.05);
+}
+ .freq-slider {
+  width: 800px;
+  height: 20px;
+  border-radius: 200px;
+  border: oldlace;
+  appearance: none;
+  background: linear-gradient(to right, #050404, #6366f1);
+  cursor: pointer;
+}
+
+
+
+.theme-orange .freq-slider {
+
+  background: linear-gradient(to right, #000000, #db630d);
+  
+}
+
+/* bolinha do slider (Chrome) */
+.freq-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #000000;
+}
+
+/* bolinha Firefox */
+.freq-slider::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: white;
+  border: 2px solid #000000;
+}
+
+
+
 
 @theme inline {
   --color-background: var(--background);
@@ -24,3 +131,89 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* ===== TEMAS ===== */
+
+body.theme-purple {
+  background: linear-gradient(135deg, #a855f7, #6366f1);
+  color: white;
+}
+
+body.theme-orange {
+  background: linear-gradient(135deg, #fb923c, #facc15);
+  color: black;
+}
+
+/* botões padrão */
+body.theme-purple button {
+  background-color: #7c3aed;
+  color: white;
+  border-color: #c084fc;
+   cursor: pointer;
+   
+
+}
+
+
+body.theme-purple .parar {
+  background-color: #ff1616;
+  color: white;
+  border-color: #fc8484;
+   cursor: pointer;
+}
+
+body.theme-orange button {
+  background-color: #f97316;
+  color: rgb(0, 0, 0);
+  border-color: #fdba74;
+   cursor: pointer;
+}
+
+
+body.theme-orange .parar {
+  background-color: #f91616;
+  color: rgb(0, 0, 0);
+ 
+   cursor: pointer;
+}
+
+/* input */
+body.theme-purple input {
+  background-color: #2e1065;
+  color: white;
+}
+
+
+body.theme-orange input {
+  background-color: #db630d;
+  color: rgb(0, 0, 0);
+}
+
+
+/* switcher */
+.theme-switcher {
+  position: fixed;
+  bottom: 250px;
+  left: 16px;
+  display: flex;
+  flex-direction: column; /* 👈 deixa vertical */
+  gap: 10px;
+}
+
+.theme-rect {
+  width: 60px;
+  height: 60px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 2px solid white;
+}
+
+
+.theme-rect.purple {
+  background: #7c3aed;
+}
+
+.theme-rect.orange {
+  background: #f97316;
+}
+
